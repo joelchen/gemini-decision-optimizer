@@ -1,5 +1,7 @@
 Gemini Decision 1 Code Optimizer & PR Generator
 
+Demo Video: https://youtube.com/shorts/neeybwZzWmA
+
 Live App (Cloud Run Singapore): https://gemini-decision-optimizer-879771324140.asia-southeast1.run.app
 
 1. What Did I Build?
