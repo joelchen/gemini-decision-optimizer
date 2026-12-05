@@ -162,10 +162,10 @@ describe('UI Component Tests (Theme, DiffWorkspace, AudioPlayer, PR Modal)', () 
     const patPanel = screen.getByTestId('pat-instructions-panel');
     expect(patPanel).toBeInTheDocument();
     expect(patPanel).toHaveTextContent(/Generate new token \(classic\)/i);
-    expect(patPanel).toHaveTextContent(/public_repo/i);
+    expect(patPanel).toHaveTextContent(/Full control of private repositories/i);
     expect(screen.getByTestId('pat-provider-settings-link')).toHaveAttribute(
       'href',
-      expect.stringContaining('github.com/settings/tokens/new?scopes=public_repo')
+      expect.stringContaining('github.com/settings/tokens/new?scopes=repo')
     );
 
     // Switch PAT instructions tab to GitLab

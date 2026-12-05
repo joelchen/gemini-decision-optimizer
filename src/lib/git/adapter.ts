@@ -263,7 +263,7 @@ export class GitHubAdapter implements GitProviderAdapter {
       if (!forkRes.ok) {
         const errBody = await forkRes.text();
         throw new Error(
-          `You do not have direct push access to ${parsedUrl.owner}/${parsedUrl.repo}, and automatic forking failed (HTTP ${forkRes.status}). Please use a GitHub Personal Access Token (classic) with the "public_repo" scope (fine-grained tokens do not support 3rd-party public repositories): ${errBody}`
+          `You do not have direct push access to ${parsedUrl.owner}/${parsedUrl.repo}, and automatic forking failed (HTTP ${forkRes.status}). Please use a GitHub Personal Access Token (classic) with the "repo" (Full control of private repositories) scope: ${errBody}`
         );
       }
       const forkData = await forkRes.json();

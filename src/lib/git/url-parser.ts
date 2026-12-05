@@ -195,13 +195,13 @@ export function getProviderPatGuide(
         providerName: 'GitHub',
         tokenTypeLabel: 'GitHub Personal Access Token (Classic)',
         placeholder: 'ghp_...',
-        requiredScopes: ['public_repo (grants permission to fork public repos, push commits, and open PRs)'],
+        requiredScopes: ['repo (Full control of private repositories)'],
         steps: [
           'Open GitHub Settings → Developer settings → Personal access tokens → Tokens (classic), then select "Generate new token (classic)".',
-          'Expand the "repo" category by clicking the arrow or checkbox next to it.',
-          'Check only "public_repo" (uncheck the full "repo" parent box if it auto-selects private repo permissions). This single scope grants permission to fork public repos, push commits to your public fork, and open PRs on external public repos.',
+          'Check the parent "repo" (Full control of private repositories) checkbox.',
+          'Click "Generate token" and paste it below to allow forking, pushing commits to your fork, and opening Pull Requests on external repositories.',
         ],
-        settingsUrl: `https://${cleanHost}/settings/tokens/new?scopes=public_repo&description=Gemini+Decision+1+Optimizer`,
+        settingsUrl: `https://${cleanHost}/settings/tokens/new?scopes=repo&description=Gemini+Decision+1+Optimizer`,
       };
     case 'gitlab':
       return {
