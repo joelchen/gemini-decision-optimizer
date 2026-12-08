@@ -41,6 +41,26 @@ export interface RepoFile {
   size: number;
 }
 
+export type HydrogenSuitability = 'likely_suitable' | 'needs_review' | 'not_suitable';
+
+export interface HydrogenCandidateReview {
+  model: 'gemini-4-hydrogen';
+  suitability: HydrogenSuitability;
+  confidence: number;
+  taskSummary: string;
+  rationale: string;
+  risks: string[];
+  suggestedTests: string[];
+}
+
+export interface HydrogenReviewStatus {
+  model: 'gemini-4-hydrogen';
+  status: 'completed' | 'partial' | 'not_configured' | 'unavailable';
+  reviewedCandidates: number;
+  totalCandidates: number;
+  message?: string;
+}
+
 export interface DetectedCandidate {
   id: string;
   lineStart: number;
@@ -58,6 +78,7 @@ export interface DetectedCandidate {
   decision1LatencyMs: number;
   originalCostPer1kCalls: number;
   decision1CostPer1kCalls: number;
+  hydrogenReview?: HydrogenCandidateReview;
 }
 
 export interface DiffToken {
@@ -118,6 +139,7 @@ export interface ScanResponse {
   pitch: AudioPitchData;
   scannedAt: string;
   sourceMode: 'live_api' | 'sample_repo';
+  hydrogenReview?: HydrogenReviewStatus;
 }
 
 export interface PullRequestPayload {

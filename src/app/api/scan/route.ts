@@ -3,6 +3,7 @@ import { ingestRepositoryFromUrl } from '@/lib/git/adapter';
 import { scanRepositoryFiles } from '@/lib/scanner/code-scanner';
 import { calculateRoiSummary } from '@/lib/scanner/roi-calculator';
 import { generateExecutiveAudioPitch } from '@/lib/gemini/pitch-service';
+import { reviewCandidatesWithHydrogen } from '@/lib/gemini/hydrogen-analyzer';
 import { GitProviderType, ScanResponse } from '@/lib/types';
 
 export async function POST(request: NextRequest) {
@@ -34,16 +35,20 @@ export async function POST(request: NextRequest) {
 
     const { totalFilesScanned, candidateFiles } = scanRepositoryFiles(files);
     const roi = calculateRoiSummary(totalFilesScanned, candidateFiles);
-    const pitch = await generateExecutiveAudioPitch(parsedUrl, roi, candidateFiles);
+    const [semanticReview, pitch] = await Promise.all([
+      reviewCandidatesWithHydrogen(candidateFiles),
+      generateExecutiveAudioPitch(parsedUrl, roi, candidateFiles),
+    ]);
 
     const responsePayload: ScanResponse = {
       repoInfo: parsedUrl,
       defaultBranch,
-      files: candidateFiles,
+      files: semanticReview.files,
       roi,
       pitch,
       scannedAt: new Date().toISOString(),
       sourceMode,
+      hydrogenReview: semanticReview.status,
     };
 
     return NextResponse.json(responsePayload, { status: 200 });

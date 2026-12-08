@@ -53,10 +53,17 @@ function buildInitialScanState(): ScanResponse {
         `${roi.tokenReductionPercent}% token reduction & $${roi.monthlyCostSavingsUsd.toLocaleString()}/mo saved`,
         `${roi.p95LatencySavedMs}ms P95 latency reduction (${roi.originalP95LatencyMs}ms → ${roi.decision1P95LatencyMs}ms)`,
       ],
-      modelUsed: 'gemini-decision-1-audio-synth',
+      modelUsed: 'deterministic-fallback',
     },
     scannedAt: new Date().toISOString(),
     sourceMode: 'sample_repo',
+    hydrogenReview: {
+      model: 'gemini-4-hydrogen',
+      status: 'not_configured',
+      reviewedCandidates: 0,
+      totalCandidates: roi.totalCandidatesCount,
+      message: 'Sample preview uses static analysis. Configure GEMINI_API_KEY to enable Hydrogen semantic review on repository scans.',
+    },
   };
 }
 
@@ -147,6 +154,27 @@ export function OptimizerApp() {
             className="p-4 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/60 text-xs sm:text-sm font-medium text-rose-800 dark:text-rose-200"
           >
             {scanError}
+          </div>
+        )}
+
+        {scanData.hydrogenReview && (
+          <div
+            role="status"
+            data-testid="hydrogen-review-status"
+            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800 dark:text-slate-100">
+                <span aria-hidden="true" className="text-violet-600 dark:text-violet-400">✦</span>
+                Gemini 4 Hydrogen semantic review
+              </span>
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-slate-600 dark:text-slate-300">
+                {scanData.hydrogenReview.reviewedCandidates}/{scanData.hydrogenReview.totalCandidates} candidates reviewed
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              {scanData.hydrogenReview.message || 'Review suitability, risks, and test suggestions below. AI review does not verify or apply patches.'}
+            </p>
           </div>
         )}
 

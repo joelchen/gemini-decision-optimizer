@@ -85,7 +85,7 @@ describe('UI Component Tests (Theme, DiffWorkspace, AudioPlayer, PR Modal)', () 
       durationSeconds: 30,
       waveformPeaks: buildSpeechWaveform(sampleTranscript),
       keyHighlights: ['7 bottlenecks'],
-      modelUsed: 'gemini-decision-1-audio-synth',
+      modelUsed: 'deterministic-fallback',
     };
 
     render(<GeminiAudioPlayer pitch={pitch} />);

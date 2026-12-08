@@ -137,11 +137,18 @@ export async function generateExecutiveAudioPitch(
   if (apiKey) {
     try {
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${apiKey}`,
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent',
         {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
           body: JSON.stringify({
+            generationConfig: {
+              thinkingConfig: { thinkingLevel: 'LOW' },
+              maxOutputTokens: 512,
+            },
             contents: [
               {
                 role: 'user',
@@ -160,7 +167,7 @@ P95 Latency Saved: ${roi.p95LatencySavedMs}ms (down to ${roi.decision1P95Latency
               },
             ],
           }),
-          signal: AbortSignal.timeout(4500),
+          signal: AbortSignal.timeout(8000),
         }
       );
 
@@ -174,7 +181,7 @@ P95 Latency Saved: ${roi.p95LatencySavedMs}ms (down to ${roi.decision1P95Latency
             voiceName: validVoice,
             waveformPeaks: buildSpeechWaveform(`${generatedText}:${validVoice}`),
             keyHighlights,
-            modelUsed: 'gemini-2.0-flash-live-audio',
+            modelUsed: 'gemini-4-hydrogen',
           };
         }
       }
@@ -189,7 +196,7 @@ P95 Latency Saved: ${roi.p95LatencySavedMs}ms (down to ${roi.decision1P95Latency
     voiceName: validVoice,
     waveformPeaks: buildSpeechWaveform(`${defaultTranscript}:${validVoice}`),
     keyHighlights,
-    modelUsed: 'gemini-decision-1-audio-synth',
+    modelUsed: 'deterministic-fallback',
   };
 }
 

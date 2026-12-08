@@ -227,6 +227,50 @@ export function DiffWorkspace({
                 {cand.decision1LatencyMs}ms)
               </span>
               <span className="text-slate-500 dark:text-slate-400">{cand.reason}</span>
+              {cand.hydrogenReview && (
+                <div className="basis-full mt-1.5 rounded-lg border border-violet-200 dark:border-violet-900/80 bg-violet-50/60 dark:bg-violet-950/20 px-3 py-2.5 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-violet-900 dark:text-violet-200">
+                      Hydrogen review
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-semibold ${
+                        cand.hydrogenReview.suitability === 'likely_suitable'
+                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                          : cand.hydrogenReview.suitability === 'not_suitable'
+                            ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                      }`}
+                    >
+                      {cand.hydrogenReview.suitability.replaceAll('_', ' ')}
+                    </span>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      {Math.round(cand.hydrogenReview.confidence * 100)}% confidence · {cand.hydrogenReview.model}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-medium text-slate-800 dark:text-slate-200">
+                    {cand.hydrogenReview.taskSummary}
+                  </p>
+                  <p className="mt-1 text-slate-600 dark:text-slate-300">
+                    {cand.hydrogenReview.rationale}
+                  </p>
+                  {cand.hydrogenReview.risks.length > 0 && (
+                    <p className="mt-1 text-rose-700 dark:text-rose-300">
+                      <span className="font-semibold">Risks:</span>{' '}
+                      {cand.hydrogenReview.risks.join(' · ')}
+                    </p>
+                  )}
+                  {cand.hydrogenReview.suggestedTests.length > 0 && (
+                    <p className="mt-1 text-slate-600 dark:text-slate-300">
+                      <span className="font-semibold">Suggested tests:</span>{' '}
+                      {cand.hydrogenReview.suggestedTests.join(' · ')}
+                    </p>
+                  )}
+                  <p className="mt-1 text-slate-500 dark:text-slate-400">
+                    Advisory only; neither the review nor the generated diff proves the migration is valid.
+                  </p>
+                </div>
+              )}
             </div>
           ))}
         </div>
